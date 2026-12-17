@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.obj
+*.exp
+*.lib
+outputs/*.gstream
+outputs/*.gstream.idx
+outputs/*.gif
+*.gstream
+*.gstream.idx
+*.gif
