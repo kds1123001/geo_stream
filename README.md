@@ -1,11 +1,11 @@
 # geo_stream
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C](https://img.shields.io/badge/C_Backend-Zstd_%7C_GTL1-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
-![OpenGL](https://img.shields.io/badge/OpenGL-3.3_Core-5586A4?style=for-the-badge&logo=opengl&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Active_Prototype-F59E0B?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white)
+![C Backend](https://img.shields.io/badge/C%20Backend-ZSTD%20%7C%20GTL1-lightgrey?style=flat&logo=c&logoColor=black)
+![OpenGL](https://img.shields.io/badge/OpenGL-3.3%20Core-blue?style=flat&logo=opengl&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat&logo=windows&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Active%20Prototype-orange?style=flat)
+![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat)
 
 A hybrid **Python + C (Zstd) + OpenGL 3.3** terrain streaming and LiDAR visualization prototype. It encodes 3D terrain and point-cloud tiles into a compact binary stream format (`GTL1` inside `.gstream` / `.gstream.idx` files), exports turntable GIF previews, and renders both shaded heightfields and raw LiDAR point clouds in real time using GLFW and modern OpenGL shaders.
 
