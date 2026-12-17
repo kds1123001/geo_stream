@@ -72,20 +72,48 @@ C:\Users\Lenovo\geo_stream\
 ## Quick Start Tutorial
 
 ### 1. Organize the Folder (if you haven't already)
-If your files are still sitting flat in the root directory, run the helper script once:
+If your files are still sitting flat in the root directory, run the setup command for your shell/OS once:
 
-```bat
-cd /d C:\Users\Lenovo\geo_stream
-organize_project.bat
-```
-
-This creates `build/`, `geo_pkg/`, `legacy/`, `data/`, and `outputs/` and moves everything into place without deleting any of your older prototypes.
+- **Windows (CMD):**
+  ```bat
+  cd /d C:\Users\Lenovo\geo_stream
+  organize_project.bat
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Set-Location "C:\Users\Lenovo\geo_stream"
+  .\organize_project.bat
+  ```
+- **Linux / macOS / Unix (sh / bash / zsh):**
+  ```bash
+  cd /path/to/geo_stream
+  mkdir -p build geo_pkg legacy data outputs
+  [ -f build_c.bat ] && mv build_c.bat build/
+  [ -f geo_core.dll ] && mv geo_core.dll build/
+  [ -f geo_core.so ] && mv geo_core.so build/
+  [ -f geo_core.dylib ] && mv geo_core.dylib build/
+  for f in bridge.py lidar_feed.py gl_viewer.py; do [ -f "$f" ] && mv "$f" geo_pkg/; done
+  for f in octree.py renderer.py scheduler.py tile_format.py visualizer.py; do [ -f "$f" ] && mv "$f" legacy/; done
+  [ -f sample_iceland_lidar.csv ] && mv sample_iceland_lidar.csv data/
+  mv *.gstream *.gstream.idx *.gif outputs/ 2>/dev/null || true
+  ```
 
 ### 2. Run the App
-```bat
-cd /d C:\Users\Lenovo\geo_stream
-python main.py
-```
+- **Windows (CMD):**
+  ```bat
+  cd /d C:\Users\Lenovo\geo_stream
+  python main.py
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Set-Location "C:\Users\Lenovo\geo_stream"
+  python main.py
+  ```
+- **Linux / macOS / Unix:**
+  ```bash
+  cd /path/to/geo_stream
+  python3 main.py
+  ```
 
 ### 3. Choose a Mode
 
@@ -97,7 +125,7 @@ When prompted:
 Choose mode [normal/advanced] (default: advanced):
 ```
 
-- **`normal` mode:** Generates a `128 × 128` procedural terrain grid, compresses it via `geo_core.dll` into `outputs/geo_world.gstream`, reads it back through the index, exports `outputs/lidar_terrain.gif`, and optionally opens the OpenGL viewer.
+- **`normal` mode:** Generates a `128 × 128` procedural terrain grid, compresses it into `outputs/geo_world.gstream`, reads it back through the index, exports `outputs/lidar_terrain.gif`, and optionally opens the OpenGL viewer.
 - **`advanced` mode:** Queries the public USGS The National Map (3DEP) API for open LiDAR product metadata, ingests a local or simulated live LiDAR stream in batches, persists every compressed batch into `outputs/geo_world.gstream`, exports an animated GIF, and streams live batches directly into the running OpenGL window.
 
 ### 4. Feed a LiDAR File (in `advanced` mode)
@@ -107,14 +135,11 @@ LiDAR source path (blank = live stream):
 ```
 
 - **Option A — Use the included test file:**
-  ```text
-  data\sample_iceland_lidar.csv
-  ```
+  - Windows (CMD / PowerShell): `data\sample_iceland_lidar.csv`
+  - Linux / macOS / Unix: `data/sample_iceland_lidar.csv`
   *(25,000 points in `x,y,z,r,g,b` format.)*
-- **Option B — Use your own file:**
-  Drag and drop any `.csv`, `.xyz`, `.npy`, `.las`, or `.laz` file into the terminal.
-- **Option C — Leave blank:**
-  Runs the offline stepped-mesa/canyon simulated airborne LiDAR scan feed so you can test live batching without downloading anything.
+- **Option B — Use your own file:** Drag and drop any `.csv`, `.xyz`, `.npy`, `.las`, or `.laz` file into your terminal.
+- **Option C — Leave blank:** Runs the offline stepped-mesa/canyon simulated airborne LiDAR scan feed so you can test live batching without downloading anything.
 
 ### 5. Explore in the OpenGL Viewer
 
@@ -129,7 +154,6 @@ LiDAR source path (blank = live stream):
 | **`T`** | Toggle Day / Sunset lighting |
 | **`Esc`** | Close viewer |
 
----
 
 ## Rebuilding the C Backend (`geo_core.dll`)
 
