@@ -1,6 +1,8 @@
 # main.py (top path bootstrap)
 from pathlib import Path
 import sys
+from colorama import Fore
+import time
 
 ROOT_DIR = Path(__file__).resolve().parent
 PKG_DIR = ROOT_DIR / "geo_pkg"
@@ -32,9 +34,12 @@ from lidar_feed import iter_live_lidar_batches, fetch_usgs_3dep_metadata
 
 
 def _prompt_mode() -> str:
+    time.sleep(1)
     print("\n=== geo_stream mode ===")
+    time.sleep(1)
     print("1) normal   - Standard grid + Zstd tile + GIF & OpenGL viewer")
     print("2) advanced - Live LiDAR feed + Zstd stream + GIF & OpenGL viewer")
+    time.sleep(1)
     while True:
         choice = input("Choose mode [normal/advanced] (default: advanced): ").strip().lower()
         if choice in ("", "2", "advanced", "adv", "a"):
@@ -45,9 +50,15 @@ def _prompt_mode() -> str:
 
 
 def _prompt_lidar_source() -> str | None:
+    time.sleep(1)
     print("\n[LiDAR Live Feed] Leave blank for live simulated USGS/3DEP-style scan feed,")
-    print("or enter path to a local .las/.laz/.xyz/.csv/.npy LiDAR file:")
-    src = input("LiDAR source path (blank = live stream): ").strip().strip('"')
+    time.sleep(1)
+    print(Fore.GREEN + "\n[you should consider playing minecraft...]")
+    time.sleep(1.5)
+    print(Fore.WHITE + "or enter path to a local .las/.laz/.xyz/.csv/.npy LiDAR file:")
+    time.sleep(1)
+    src = input(Fore.WHITE + "LiDAR source path (blank = live stream): ").strip().strip('"')
+    time.sleep(1)
     return src if src else None
 
 
