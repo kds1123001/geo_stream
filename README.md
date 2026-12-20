@@ -71,34 +71,35 @@ C:\Users\Lenovo\geo_stream\
 
 ## Quick Start Tutorial
 
-### 1. Organize the Folder (if you haven't already)
-If your files are still sitting flat in the root directory, run the setup command for your shell/OS once:
+`geo_stream` uses a single declarative **`geo_stream.toml`** config and a zero-dependency **`build.py`** runner (Python 3.11+ stdlib `tomllib`) to organize folders, compile the native C/Zstd backend (`geo_core.dll` / `.so` / `.dylib`), verify the Python bridge, and launch the app.
+
+### 1. Build the Entire System (from `geo_stream.toml`)
+
+Run the command for your OS/shell from the project root:
 
 - **Windows (CMD):**
   ```bat
   cd /d C:\Users\Lenovo\geo_stream
-  organize_project.bat
+  python build.py --install-deps
   ```
 - **Windows (PowerShell):**
   ```powershell
   Set-Location "C:\Users\Lenovo\geo_stream"
-  .\organize_project.bat
+  python build.py --install-deps
   ```
 - **Linux / macOS / Unix (sh / bash / zsh):**
   ```bash
   cd /path/to/geo_stream
-  mkdir -p build geo_pkg legacy data outputs
-  [ -f build_c.bat ] && mv build_c.bat build/
-  [ -f geo_core.dll ] && mv geo_core.dll build/
-  [ -f geo_core.so ] && mv geo_core.so build/
-  [ -f geo_core.dylib ] && mv geo_core.dylib build/
-  for f in bridge.py lidar_feed.py gl_viewer.py; do [ -f "$f" ] && mv "$f" geo_pkg/; done
-  for f in octree.py renderer.py scheduler.py tile_format.py visualizer.py; do [ -f "$f" ] && mv "$f" legacy/; done
-  [ -f sample_iceland_lidar.csv ] && mv sample_iceland_lidar.csv data/
-  mv *.gstream *.gstream.idx *.gif outputs/ 2>/dev/null || true
+  python3 build.py --install-deps
   ```
 
+Optional flags:
+- `--skip-native` — Organize folders and verify `geo_core` without recompiling C sources.
+- `--run` — Automatically launch `main.py` right after the build succeeds.
+- `--config path/to/custom.toml` — Use an alternate TOML configuration.
+
 ### 2. Run the App
+
 - **Windows (CMD):**
   ```bat
   cd /d C:\Users\Lenovo\geo_stream
@@ -115,6 +116,8 @@ If your files are still sitting flat in the root directory, run the setup comman
   python3 main.py
   ```
 
+*(Or combine build + launch in one command with `python build.py --run` / `python3 build.py --run`.)*
+
 ### 3. Choose a Mode
 
 When prompted:
@@ -129,6 +132,7 @@ Choose mode [normal/advanced] (default: advanced):
 - **`advanced` mode:** Queries the public USGS The National Map (3DEP) API for open LiDAR product metadata, ingests a local or simulated live LiDAR stream in batches, persists every compressed batch into `outputs/geo_world.gstream`, exports an animated GIF, and streams live batches directly into the running OpenGL window.
 
 ### 4. Feed a LiDAR File (in `advanced` mode)
+
 At the prompt:
 ```text
 LiDAR source path (blank = live stream):
@@ -153,7 +157,6 @@ LiDAR source path (blank = live stream):
 | **`W`** | Wireframe mode |
 | **`T`** | Toggle Day / Sunset lighting |
 | **`Esc`** | Close viewer |
-
 
 ## Rebuilding the C Backend (`geo_core.dll`)
 
