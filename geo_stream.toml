@@ -1,0 +1,66 @@
+# geo_stream.toml
+[project]
+name = "geo_stream"
+entry = "main.py"
+min_python = "3.11"
+
+[directories]
+create = ["build", "geo_pkg", "legacy", "data", "outputs"]
+
+[layout.moves]
+"build_c.bat" = "build"
+"geo_core.dll" = "build"
+"geo_core.so" = "build"
+"geo_core.dylib" = "build"
+"bridge.py" = "geo_pkg"
+"lidar_feed.py" = "geo_pkg"
+"gl_viewer.py" = "geo_pkg"
+"octree.py" = "legacy"
+"renderer.py" = "legacy"
+"scheduler.py" = "legacy"
+"tile_format.py" = "legacy"
+"visualizer.py" = "legacy"
+"sample_iceland_lidar.csv" = "data"
+
+[layout.globs]
+"*.gstream" = "outputs"
+"*.gstream.idx" = "outputs"
+"*.gif" = "outputs"
+
+[native]
+source = "c_backend/geo_core.c"
+zstd_include = "c_backend/zstd/lib"
+zstd_src_dirs = [
+    "c_backend/zstd/lib/common",
+    "c_backend/zstd/lib/compress",
+    "c_backend/zstd/lib/decompress",
+]
+output_dir = "build"
+base_name = "geo_core"
+
+[native.windows]
+compiler = "gcc"
+output = "geo_core.dll"
+flags = ["-O3", "-shared", "-D_WIN32"]
+libs = []
+
+[native.linux]
+compiler = "gcc"
+output = "geo_core.so"
+flags = ["-O3", "-shared", "-fPIC"]
+libs = ["-lm", "-lpthread"]
+
+[native.unix]
+compiler = "cc"
+output = "geo_core.so"
+flags = ["-O3", "-shared", "-fPIC"]
+libs = ["-lm", "-lpthread"]
+
+[native.darwin]
+compiler = "clang"
+output = "geo_core.dylib"
+flags = ["-O3", "-shared", "-fPIC"]
+libs = ["-lm"]
+
+[python]
+packages = ["numpy", "PyOpenGL", "glfw", "Pillow"]

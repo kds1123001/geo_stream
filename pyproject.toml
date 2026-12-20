@@ -1,0 +1,38 @@
+# pyproject.toml
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-stream"
+version = "0.1.0"
+description = "Hybrid Python + C (Zstd/GTL1) + OpenGL 3.3 terrain streaming and LiDAR viewer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "kds1123001" }
+]
+dependencies = [
+    "numpy>=1.24",
+    "glfw>=2.6",
+    "PyOpenGL>=3.1.7",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+las = [
+    "laspy>=2.5",
+    "lazrs>=0.6",
+]
+
+[project.scripts]
+geo-stream = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["geo_pkg"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+geo_pkg = ["*.glsl", "*.vert", "*.frag"]
