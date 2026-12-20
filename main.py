@@ -74,7 +74,7 @@ def _render_terrain_gif(
     try:
         from PIL import Image
     except ImportError:
-        print("[geo_stream] Pillow not installed ('pip install pillow'); skipping GIF export.")
+        print(Fore.RED + "[geo_stream] Pillow not installed ('pip install pillow'); skipping GIF export.")
         return None
 
     pts = np.asarray(xyz, dtype=np.float32)
