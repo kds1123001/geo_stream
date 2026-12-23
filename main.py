@@ -1,4 +1,4 @@
-# main.py (top path bootstrap)
+
 from pathlib import Path
 import sys
 from colorama import Fore
@@ -35,23 +35,23 @@ from lidar_feed import iter_live_lidar_batches, fetch_usgs_3dep_metadata
 
 def _prompt_mode() -> str:
     time.sleep(1)
-    print("\n=== geo_stream mode ===")
+    print(Fore.MAGENTA + "\n=== geo_stream mode ===")
     time.sleep(1)
-    print("1) normal   - Standard grid + Zstd tile + GIF & OpenGL viewer")
-    print("2) advanced - Live LiDAR feed + Zstd stream + GIF & OpenGL viewer")
+    print(Fore.WHITE + "1) normal   - Standard grid + Zstd tile + GIF & OpenGL viewer")
+    print(Fore.WHITE + "2) advanced - Live LiDAR feed + Zstd stream + GIF & OpenGL viewer")
     time.sleep(1)
     while True:
-        choice = input("Choose mode [normal/advanced] (default: advanced): ").strip().lower()
+        choice = input(Fore.WHITE + "Choose mode [normal/advanced] (default: advanced): ").strip().lower()
         if choice in ("", "2", "advanced", "adv", "a"):
             return "advanced"
         if choice in ("1", "normal", "norm", "n"):
             return "normal"
-        print("Please enter 'normal' or 'advanced'.")
+        print(Fore.RED + "Please enter 'normal' or 'advanced'.")
 
 
 def _prompt_lidar_source() -> str | None:
     time.sleep(1)
-    print("\n[LiDAR Live Feed] Leave blank for live simulated USGS/3DEP-style scan feed,")
+    print(Fore.WHITE + "\n[LiDAR Live Feed] Leave blank for live simulated USGS/3DEP-style scan feed,")
     time.sleep(1)
     print(Fore.GREEN + "\n[you should consider playing minecraft...]")
     time.sleep(1.5)
